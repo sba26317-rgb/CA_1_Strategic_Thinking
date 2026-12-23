@@ -67,6 +67,7 @@ Raw files are saved unchanged in `data_raw/`; cleaned and merged data go to `dat
 | D15 | Inferential tests: Shapiro-Wilk, Pearson correlation, t-test (top-25% GPR weeks vs the rest), one-way ANOVA + Tukey across GPR quartiles; no OLS regression in CA2 | Each test answers a different business question (Statistical Techniques Weeks 03–10); modelling is semester 2. |
 | D16 | Missing values and outliers decided after inspecting the data | In financial data, extreme weeks (e.g. COVID-19 in March 2020, invasion of Ukraine in 2022) may be the signal under study, not errors (Strategic Thinking Week 7). |
 | D17 | Daily returns computed from **`Adj Close`** | For the DJIA, `Close` and `Adj Close` are identical because an index has no dividends or splits to adjust; `Adj Close` is kept so the code stays correct if individual stocks are analysed in semester 2. |
+| D18 | VIX kept only on DJIA trading days (`isin`); no imputation | The 69 empty VIX values are US market holidays and the 27 extra values are holidays since mid-2022 (and 9 Jan 2025) on which Cboe computed the VIX while the NYSE was closed. Filling them would invent market days that never existed (Strategic Thinking Week 7: impute only values that existed but were lost). After the filter: 2,536 rows, 0 missing, same days as the DJIA. |
 
 New decisions are added to this table as the project progresses.
 
