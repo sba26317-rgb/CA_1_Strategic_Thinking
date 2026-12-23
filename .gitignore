@@ -1,0 +1,5 @@
+# Jupyter automatic backup copies
+.ipynb_checkpoints/
+
+# ACLED data cannot be redistributed (licence)
+CA_2/data_raw/acled*
