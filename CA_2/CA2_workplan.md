@@ -69,6 +69,7 @@ Raw files are saved unchanged in `data_raw/`; cleaned and merged data go to `dat
 | D17 | Daily returns computed from **`Adj Close`** | For the DJIA, `Close` and `Adj Close` are identical because an index has no dividends or splits to adjust; `Adj Close` is kept so the code stays correct if individual stocks are analysed in semester 2. |
 | D18 | VIX kept only on DJIA trading days (`isin`); no imputation | The 69 empty VIX values are US market holidays and the 27 extra values are holidays since mid-2022 (and 9 Jan 2025) on which Cboe computed the VIX while the NYSE was closed. Filling them would invent market days that never existed (Strategic Thinking Week 7: impute only values that existed but were lost). After the filter: 2,536 rows, 0 missing, same days as the DJIA. |
 | D19 | Zeros in the GPR columns kept; no imputation | The zeros are treated as real measurements (no matching articles), not missing values: on the 69 days with a zero, between 151 and 1,100 newspaper articles were reviewed (`N10D`), and on 62 of the 63 days with `GPRD_ACT` = 0 the threats index was above 0. Impact on the weekly means is small: correlation of at least 0.998 between the versions with and without zeros. **Limitation:** 9 February 2025 is the only day with a zero in all three columns (333 articles reviewed; `GPRD` was 131.9 the day before and 121.0 the day after), so it is probably an error in the source. It is kept and declared because this cannot be confirmed; it affects one of 527 weeks (without it, that week's `GPRD` mean would be 18 points higher). |
+| D20 | Weekly outliers **kept**: not removed, capped or scaled | The 1.5 × IQR rule (Strategic Thinking Week 7) finds 24 outliers in volatility, 12 in the VIX, 16 in `GPRD`, 17 in `GPRD_ACT` and 17 in `GPRD_THREAT`, all above the upper limit. They are real events, not errors: market outliers concentrate in 2020 (COVID-19) and geopolitical outliers in 2022 (war in Ukraine). They are part of what the project studies. `RobustScaler` (Machine Learning Week 6) is left for semester 2, fitted on the training data only. **Limitation:** 2020 and 2022 have a large weight in the results. |
 
 New decisions are added to this table as the project progresses.
 
@@ -100,7 +101,7 @@ New decisions are added to this table as the project progresses.
 ## 6. Open decisions
 
 - ACLED access (decision by 27 December 2026, D14).
-- Treatment of outliers (after inspecting the data, D16). Missing values and zeros are settled in D18 and D19.
+- Missing values, zeros and outliers are settled in D18, D19 and D20.
 
 ---
 
